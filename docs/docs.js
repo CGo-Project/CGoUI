@@ -1534,7 +1534,7 @@ function renderWelcome() {
         </div>
 
         <h2 class="doc-h2">开源协议</h2>
-        <p style="color:var(--text-light);font-size:14px;line-height:1.8;">Copyright © 2026 <strong>Central Go Team</strong>. 遵循 <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer" style="color:var(--primary-color);">Apache-2.0 协议</a> 开源。</p>
+        <p style="color:var(--text-light);font-size:14px;line-height:1.8;">Copyright © 2023-${Math.max(2023, new Date().getFullYear())} <strong>Central Go Team</strong>. 遵循 <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer" style="color:var(--primary-color);">Apache-2.0 协议</a> 开源。</p>
 
         <h2 class="doc-h2">项目作者</h2>
         <p style="color:var(--text-light);font-size:14px;line-height:1.8;">NaL - CentralGo，Ryan Si</p>`;
