@@ -212,7 +212,7 @@ CGO UI 在 `styles/cgo_element.css` 中的默认正文字体是 `var(--font-sans
 
 ```css
 --font-sans:
-  'Noto Sans SC', 'Segoe UI', system-ui, -apple-system,
+  'Arimo', 'Noto Sans SC', 'Segoe UI', system-ui, -apple-system,
   'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
 ```
 
@@ -728,7 +728,7 @@ cgo-dropdown::part(menu) {
    - [ ] 原有核心 JS 功能（表单提交、轮播、数据渲染等）正常运行
    - [ ] 移动端布局正常，触控区域 ≥ 44px，旧版 UA 跳转已移除
    - [ ] 原站主主题色已通过 Custom Theme 接管 CGoUI Primary；线路色 / 语义色显示正确且暗色下不刺眼
-   - [ ] 页面 UI 字体统一继承 `var(--font-sans)`，默认首选 `Noto Sans SC`
+   - [ ] 页面 UI 字体统一继承 `var(--font-sans)`，英文优先 `Arimo`、中文回退 `Noto Sans SC`
    - [ ] 首屏无需等待字体即可正常阅读，未隐藏 `body`，未使用 `font-display: block`
    - [ ] 若存在真实 Web Font，则使用 `font-display: swap` 或等价非阻塞策略；若不存在，则未捏造字体 URL
    - [ ] 老旧固定居中窄栏/单列结构已按内容重排，桌面端合理使用 2/3/4 栏或不等比分栏
@@ -769,7 +769,7 @@ cgo-dropdown::part(menu) {
 - **实现方式**：主主题 Palette 使用 **CGoUI Custom Theme API**；背景、卡片、辅助品牌色和非主主题 Token 才通过集中重声明 `:root` / `[data-theme='dark']` CSS 变量处理。严禁在业务规则中散落主题 Hex。
 
 ### 4. 字体统一与首屏优先铁律
-- **UI 字体统一**：网页 UI 必须跟随 CGO UI 的 `var(--font-sans)`，默认首选 `Noto Sans SC`，不要延续旧站杂乱字体。
+- **UI 字体统一**：网页 UI 必须跟随 CGO UI 的 `var(--font-sans)`，英文优先 `Arimo`、中文回退 `Noto Sans SC`，不要延续旧站杂乱字体。
 - **先内容后字体**：正文、导航、表单和关键交互先使用后备系统字体完成首屏渲染，再在 Noto Sans SC 可用时渐进替换。
 - **禁止阻塞**：不允许 `font-display: block`、阻塞式 `@import`、等待字体完成后才显示页面等实现。
 - **无资源不造资源**：项目没有实际字体文件时，直接依赖 CGO UI 字体栈，不要凭空加入第三方 CDN。
