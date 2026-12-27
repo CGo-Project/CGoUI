@@ -8,7 +8,7 @@ import clrCssText from '../styles/cgo_clr.css?inline';
  *   - 系统主题变化在未手动设置时跟随
  */
 
-const VALID_APPS = ['vitool', 'wall', 'stasign', 'staline', 'project', 'cgoauth', 'mc', 'enmap', 'guide', 'timetable'];
+const VALID_APPS = ['vitool', 'wall', 'stasign', 'staline', 'trainlcd', 'project', 'studio', 'cgoauth', 'mc', 'enmap', 'guide', 'timetable'];
 
 function safeGetStorage(key) {
     try {
@@ -62,6 +62,10 @@ function _autoPageKey(suffix) {
 export function autoStorageKey() {
     let prefix = '';
     try {
+        if (typeof document !== 'undefined') {
+            const dataApp = document.documentElement?.getAttribute?.('data-app');
+            if (dataApp && VALID_APPS.includes(dataApp)) return dataApp + '_app-theme';
+        }
         if (typeof window !== 'undefined' && window.location && window.location.pathname) {
             const path = window.location.pathname;
             const filename = path.split('/').pop().replace('.html', '');
@@ -759,13 +763,15 @@ export function initTheme() {
     initMessageListener();
 
     const savedTheme = safeGetStorage(_state.storageKey);
-    applyTheme(savedTheme || (prefersDark() ? 'dark' : 'light'));
+    const manualTheme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : null;
+    applyTheme(manualTheme || (prefersDark() ? 'dark' : 'light'));
 
     try {
         if (typeof window.matchMedia === 'function') {
             const q = window.matchMedia('(prefers-color-scheme: dark)');
             q.addEventListener('change', (e) => {
-                if (!safeGetStorage(_state.storageKey)) applyTheme(e.matches ? 'dark' : 'light');
+                const cur = safeGetStorage(_state.storageKey);
+                if (cur !== 'dark' && cur !== 'light') applyTheme(e.matches ? 'dark' : 'light');
             });
         }
     } catch {}
