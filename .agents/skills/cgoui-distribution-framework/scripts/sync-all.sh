@@ -56,7 +56,7 @@ cp "$CGO_UI_DIR/styles/cgo_components.css" "$OPENMAP_DIR/css/cgo_components.css"
 echo "  - 应用时间戳版本号: $TIMESTAMP"
 
 # 更新 sw.js
-node -e "const fs=require('fs'),p=process.argv[1],t=process.argv[2];fs.writeFileSync(p,fs.readFileSync(p,'utf8').replace(/const CACHE_NAME = 'cgo-openmap-v[0-9.]+';/g,\"const CACHE_NAME = 'cgo-openmap-v\"+t+\"';\"))" "$OPENMAP_DIR/sw.js" "$TIMESTAMP"
+node -e 'const fs=require("fs"),[p,t]=process.argv.slice(1);fs.writeFileSync(p,fs.readFileSync(p,"utf8").replace(/const CACHE_NAME = '\''cgo-openmap-v[0-9.]+'\'';/g,`const CACHE_NAME = '\''cgo-openmap-v${t}'\'';`))' "$OPENMAP_DIR/sw.js" "$TIMESTAMP"
 
 # 更新各入口 HTML 资源查询串
 HTML_FILES=(
@@ -70,7 +70,7 @@ HTML_FILES=(
 
 for file in "${HTML_FILES[@]}"; do
     if [ -f "$file" ]; then
-        node -e "const fs=require('fs'),p=process.argv[1],t=process.argv[2];fs.writeFileSync(p,fs.readFileSync(p,'utf8').replace(/(\?v=)[0-9.]+/g,'$1'+t))" "$file" "$TIMESTAMP"
+        node -e 'const fs=require("fs"),[p,t]=process.argv.slice(1);fs.writeFileSync(p,fs.readFileSync(p,"utf8").replace(/\?v=[0-9.]+/g,`?v=${t}`))' "$file" "$TIMESTAMP"
     fi
 done
 
