@@ -18,6 +18,8 @@ export class CgoChatBubble extends LitElement {
         :host {
             display: flex;
             flex-direction: column;
+            width: 100%;
+            min-width: 0;
             margin: 8px 0;
             align-items: flex-start;
             box-sizing: border-box;
